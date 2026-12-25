@@ -1,0 +1,237 @@
+import type { DimensioningExercise, TangencyExercise } from '../types/exercise';
+
+export const MODULE6_DIMENSIONING_EXERCISES: DimensioningExercise[] = [
+  {
+    id: 'm6-dim-bai1a',
+    moduleId: 'm6',
+    code: 'M6 · KT 1A',
+    title: 'Phân loại 3 nhóm kích thước — Bài 1A (80/60×40)',
+    subtitle: 'Định khối (Xanh dương) · Định vị (Xanh ngọc) · Định hình (Vàng cam)',
+    difficulty: 'medium',
+    sourceLabel: 'BÀI TẬP HÌNH CẮT-MCAT · Bài 1 (trái)',
+    descriptionVi:
+      'Bấm chọn từng con số kích thước trên bản vẽ để phân loại đúng vào 3 nhóm chuẩn TCVN: Kích thước ĐỊNH KHỐI (bao ngoài), ĐỊNH VỊ (khoảng cách tâm/vị trí), và ĐỊNH HÌNH (kích thước lỗ/vòm/bậc).',
+    kind: 'dimensioning',
+    locationTaskNoteVi: 'Đề thi thường yêu cầu: "Chỉ ghi kích thước định vị" — hãy lọc đúng các mũi tên xanh ngọc (Teal)!',
+    hintsVi: [
+      'Định khối: Dài × Rộng × Cao tổng thể (80, 40, 40).',
+      'Định vị: Khoảng cách từ chuẩn (đáy/trục đối xứng) tới tâm lỗ/vòm/bậc (10, 10).',
+      'Định hình: Kích thước hình dáng chi tiết (R17, Ø20, 60).',
+    ],
+    checkpoints: [
+      {
+        id: 'm6-d1-c1',
+        conceptTag: 'Kích thước Định khối',
+        question: 'Bộ 3 số nào là kích thước ĐỊNH KHỐI (bao ngoài) của vật thể Bài 1A?',
+        options: ['80, 40, 40', 'R17, Ø20', '10, 10'],
+        correctIndex: 0,
+        explanationVi: 'Kích thước định khối luôn là chiều dài lớn nhất, rộng lớn nhất và cao lớn nhất của cả vật thể.',
+      },
+    ],
+    blueprint: {
+      width: 540,
+      height: 460,
+      pxPerUnit: 4,
+      views: [
+        { id: 'P1', label: 'P₁ — Hình chiếu đứng (Click số kích thước để phân loại)', x: 110, y: 60, width: 320, height: 160 },
+        { id: 'P2', label: 'P₂ — Hình chiếu bằng', x: 110, y: 272, width: 320, height: 160 },
+      ],
+      givenSegments: [
+        { x1: 110, y1: 220, x2: 202, y2: 220, style: 'solid' },
+        { x1: 338, y1: 220, x2: 430, y2: 220, style: 'solid' },
+        { x1: 110, y1: 220, x2: 110, y2: 180, style: 'solid' },
+        { x1: 430, y1: 220, x2: 430, y2: 180, style: 'solid' },
+        { x1: 110, y1: 180, x2: 150, y2: 180, style: 'solid' },
+        { x1: 390, y1: 180, x2: 430, y2: 180, style: 'solid' },
+        { x1: 150, y1: 180, x2: 150, y2: 60, style: 'solid' },
+        { x1: 390, y1: 180, x2: 390, y2: 60, style: 'solid' },
+        { x1: 150, y1: 60, x2: 390, y2: 60, style: 'solid' },
+        { x1: 230, y1: 60, x2: 230, y2: 165, style: 'dashed' },
+        { x1: 310, y1: 60, x2: 310, y2: 165, style: 'dashed' },
+        { x1: 270, y1: 44, x2: 270, y2: 234, style: 'center' },
+        // P2
+        { x1: 110, y1: 272, x2: 430, y2: 272, style: 'solid' },
+        { x1: 110, y1: 432, x2: 430, y2: 432, style: 'solid' },
+        { x1: 110, y1: 272, x2: 110, y2: 432, style: 'solid' },
+        { x1: 430, y1: 272, x2: 430, y2: 432, style: 'solid' },
+        { x1: 150, y1: 272, x2: 150, y2: 432, style: 'solid' },
+        { x1: 390, y1: 272, x2: 390, y2: 432, style: 'solid' },
+        { x1: 202, y1: 272, x2: 202, y2: 432, style: 'dashed' },
+        { x1: 338, y1: 272, x2: 338, y2: 432, style: 'dashed' },
+        { x1: 270, y1: 296, x2: 326, y2: 352, style: 'solid' },
+        { x1: 326, y1: 352, x2: 270, y2: 408, style: 'solid' },
+        { x1: 270, y1: 408, x2: 214, y2: 352, style: 'solid' },
+        { x1: 214, y1: 352, x2: 270, y2: 296, style: 'solid' },
+        { x1: 270, y1: 262, x2: 270, y2: 444, style: 'center' },
+        { x1: 96, y1: 352, x2: 444, y2: 352, style: 'center' },
+      ],
+      givenCircles: [{ cx: 270, cy: 352, r: 40, style: 'solid' }],
+      givenPaths: [{ d: 'M 202 220 A 68 68 0 0 1 338 220', style: 'dashed' }],
+      solutionSegments: [],
+      dimensions: [
+        { id: 'd80', x1: 110, y1: 220, x2: 430, y2: 220, offset: 32, label: '80', role: 'block', explanationVi: '80 là chiều dài tổng thể lớn nhất → Định khối.' },
+        { id: 'd40h', x1: 430, y1: 220, x2: 430, y2: 60, offset: -54, label: '40', role: 'block', explanationVi: '40 là chiều cao tổng thể của vật thể → Định khối.' },
+        { id: 'd40d', x1: 430, y1: 432, x2: 430, y2: 272, offset: -40, label: '40', role: 'block', explanationVi: '40 là chiều rộng (sâu) tổng thể trên P₂ → Định khối.' },
+        { id: 'd60', x1: 150, y1: 60, x2: 390, y2: 60, offset: -26, label: '60', role: 'shape', explanationVi: '60 xác định bề rộng của phần khối bậc trên → Định hình.' },
+        { id: 'd10a', x1: 430, y1: 220, x2: 430, y2: 180, offset: -26, label: '10', role: 'location', explanationVi: '10 định vị cao độ bậc đế dưới tính từ mặt chuẩn đáy → Định vị.' },
+        { id: 'd10b', x1: 430, y1: 180, x2: 430, y2: 140, offset: -26, label: '10', role: 'location', explanationVi: '10 định vị vị trí rãnh eo giữa so với bậc đế → Định vị.' },
+        { id: 'dR17', x1: 270, y1: 220, x2: 318, y2: 172, offset: -4, label: 'R17', role: 'shape', explanationVi: 'R17 mô tả hình dáng bán kính của vòm đáy → Định hình.' },
+        { id: 'dO20', x1: 230, y1: 352, x2: 310, y2: 352, offset: -56, label: 'Ø20', role: 'shape', explanationVi: 'Ø20 mô tả đường kính của lỗ trụ đứng → Định hình.' },
+      ],
+    },
+  },
+  {
+    id: 'm6-dim-lamp',
+    moduleId: 'm6',
+    code: 'M6 · Đèn bàn',
+    title: 'Showcase Đèn bàn (BV: 01) — Đầy đủ ký hiệu TCVN',
+    subtitle: 'BÀI_TẬP_ĐƯỜNG_NÉT · Trang 1 (Cầu R12, Ø68, R18, 24...)',
+    difficulty: 'basic',
+    sourceLabel: 'BÀI_TẬP_ĐƯỜNG_NÉT-VẼ_HÌNH_HỌC · Trang 1',
+    descriptionVi:
+      'Mẫu ghi kích thước chuẩn mực từ tờ BV:01 với đầy đủ ký hiệu đặc biệt: Ø68, 24 (định vị cần đèn!), Ø12, 350, R18, Ø24, Ø30, Ø44 và Cầu R12.',
+    kind: 'dimensioning',
+    locationTaskNoteVi: 'Chú ý kích thước 24 là kích thước ĐỊNH VỊ quan trọng nhất nối tâm đế đến trục thân đèn!',
+    hintsVi: [
+      'Cầu R12 dùng để chỉ bán kính bóng đèn tròn bên trong chụp đèn.',
+      '24 xác định vị trí cần đèn lệch khỏi trục đế → Định vị!',
+    ],
+    checkpoints: [
+      {
+        id: 'm6-lamp-c1',
+        conceptTag: 'Ký hiệu đặc biệt',
+        question: 'Trên bản vẽ Đèn bàn BV:01, kích thước "Cầu R12" dùng để biểu diễn chi tiết nào?',
+        options: ['Đế đèn hình trụ', 'Bóng đèn hình cầu bán kính 12', 'Cung uốn cổ ngỗng'],
+        correctIndex: 1,
+        explanationVi: 'Theo TCVN, chữ "Cầu" (S) đứng trước R hoặc Ø biểu diễn bề mặt hình cầu hoàn hảo.',
+      },
+    ],
+    blueprint: {
+      width: 480,
+      height: 440,
+      pxPerUnit: 2.2,
+      views: [{ id: 'custom', label: 'Đèn bàn — BV: 01 (Click kích thước để phân loại)', x: 60, y: 26, width: 360, height: 390 }],
+      givenSegments: [
+        // Base Ø68 x 15 (scaled comfortably for visual clarity: cx=220, base bottom y=390)
+        { x1: 118, y1: 356, x2: 322, y2: 356, style: 'solid' },
+        { x1: 118, y1: 390, x2: 322, y2: 390, style: 'solid' },
+        { x1: 118, y1: 356, x2: 118, y2: 390, style: 'solid' },
+        { x1: 322, y1: 356, x2: 322, y2: 390, style: 'solid' },
+        { x1: 220, y1: 342, x2: 220, y2: 404, style: 'center' },
+        // Vertical stem Ø12 offset +72px (representing 24mm * 3)
+        { x1: 274, y1: 120, x2: 274, y2: 356, style: 'solid' },
+        { x1: 310, y1: 120, x2: 310, y2: 356, style: 'solid' },
+        { x1: 292, y1: 110, x2: 292, y2: 364, style: 'center' },
+        // Left short drop (10)
+        { x1: 166, y1: 120, x2: 166, y2: 150, style: 'solid' },
+        { x1: 202, y1: 120, x2: 202, y2: 150, style: 'solid' },
+        { x1: 184, y1: 110, x2: 184, y2: 300, style: 'center' },
+        // Socket Ø24 x 15
+        { x1: 148, y1: 150, x2: 220, y2: 150, style: 'solid' },
+        { x1: 148, y1: 192, x2: 220, y2: 192, style: 'solid' },
+        { x1: 148, y1: 150, x2: 148, y2: 192, style: 'solid' },
+        { x1: 220, y1: 150, x2: 220, y2: 192, style: 'solid' },
+        // Conical shade Ø30 top -> Ø44 bottom, height 35
+        { x1: 139, y1: 192, x2: 229, y2: 192, style: 'solid' },
+        { x1: 118, y1: 288, x2: 250, y2: 288, style: 'solid' },
+        { x1: 139, y1: 192, x2: 118, y2: 288, style: 'solid' },
+        { x1: 229, y1: 192, x2: 250, y2: 288, style: 'solid' },
+      ],
+      givenPaths: [
+        // Gooseneck 180° bend R18 centered at (238, 120)
+        { d: 'M 166 120 A 72 72 0 0 1 310 120', style: 'solid' },
+        { d: 'M 202 120 A 36 36 0 0 1 274 120', style: 'solid' },
+        { d: 'M 184 120 A 54 54 0 0 1 292 120', style: 'center' },
+        // Bulb hemisphere Cầu R12
+        { d: 'M 148 192 A 36 36 0 0 0 220 192', style: 'solid' },
+        // Wavy break line in stem (representing long 350mm height!)
+        { d: 'M 272 252 Q 282 246 292 252 Q 302 258 312 252', style: 'construction' },
+      ],
+      solutionSegments: [],
+      dimensions: [
+        { id: 'lamp-68', x1: 118, y1: 390, x2: 322, y2: 390, offset: 28, label: 'Ø68', role: 'block', explanationVi: 'Ø68 là đường kính đế đèn lớn nhất → Định khối.' },
+        { id: 'lamp-24', x1: 220, y1: 356, x2: 292, y2: 356, offset: -20, label: '24', role: 'location', explanationVi: '24 định vị khoảng lệch từ trục đế tới trục thân đèn → Định vị!' },
+        { id: 'lamp-12', x1: 274, y1: 300, x2: 310, y2: 300, offset: -12, label: 'Ø12', role: 'shape', explanationVi: 'Ø12 là đường kính ống thân đèn → Định hình.' },
+        { id: 'lamp-350', x1: 322, y1: 356, x2: 322, y2: 120, offset: -44, label: '350', role: 'block', explanationVi: '350 là chiều cao trục đứng (rút ngắn bằng nét lượn sóng) → Định khối / vị trí.' },
+        { id: 'lamp-15b', x1: 322, y1: 390, x2: 322, y2: 356, offset: -22, label: '15', role: 'shape', explanationVi: '15 là chiều dày đế đèn → Định hình.' },
+        { id: 'lamp-r18', x1: 238, y1: 120, x2: 292, y2: 68, offset: -4, label: 'R18', role: 'shape', explanationVi: 'R18 là bán kính trục cong cổ ngỗng → Định hình.' },
+        { id: 'lamp-cau', x1: 184, y1: 192, x2: 152, y2: 214, offset: -6, label: 'Cầu R12', role: 'shape', explanationVi: 'Cầu R12 mô tả bóng đèn hình cầu → Định hình.' },
+        { id: 'lamp-44', x1: 118, y1: 288, x2: 250, y2: 288, offset: 22, label: 'Ø44', role: 'shape', explanationVi: 'Ø44 là miệng đáy chụp đèn nón cụt → Định hình.' },
+      ],
+    },
+  },
+];
+
+export const MODULE6_TANGENCY_EXERCISES: TangencyExercise[] = [
+  {
+    id: 'm6-hook',
+    moduleId: 'm6',
+    code: 'M6 · Móc treo',
+    title: 'Vẽ nối tiếp: Móc treo (R26, R84, R46, Ø30, 30°, R22, R12)',
+    subtitle: 'BÀI_TẬP_ĐƯỜNG_NÉT-VẼ_HÌNH_HỌC · Trang 2 (Hình 3b)',
+    difficulty: 'exam',
+    sourceLabel: 'BÀI_TẬP_ĐƯỜNG_NÉT · Trang 2 · Bài 2',
+    descriptionVi:
+      'Xem từng bước dựng tâm và tiếp điểm (tiếp xúc ngoài R22, tiếp xúc trong R12, tiếp tuyến nghiêng 30° AB và C–C\') của bài toán Vẽ nối tiếp Móc treo kinh điển!',
+    kind: 'tangency',
+    tangencyType: 'hook',
+    hintsVi: [
+      'Tiếp xúc ngoài (R22 nối R26 và R84): khoảng cách tâm = R₁ + R₂.',
+      'Tiếp xúc trong (R12 lọt vào trong R84 và chạm đường thẳng tại C\'): khoảng cách tâm = R84 − R12!',
+    ],
+    checkpoints: [
+      {
+        id: 'm6-hk-c1',
+        conceptTag: 'Công thức tiếp xúc ngoài/trong',
+        question: 'Để tìm tâm cung R22 nối tiếp xúc NGOÀI với cung R26, bán kính cung quỹ tích từ tâm R26 là bao nhiêu?',
+        options: ['R26 + R22 = 48', 'R26 − R22 = 4', 'R22 = 22'],
+        correctIndex: 0,
+        explanationVi: 'Hai đường tròn tiếp xúc NGOÀI có khoảng cách hai tâm bằng TỔNG hai bán kính (R₁ + R₂).',
+      },
+    ],
+    steps: [
+      { step: 1, title: 'Dựng đường tâm chuẩn (104 & 20)', detailVi: 'Vẽ trục đứng qua tâm móc dưới O₂ và lệch trái 20mm để tìm trục tâm mắt móc trên O₁ (cao hơn 104mm).', highlightGroup: 'axes' },
+      { step: 2, title: 'Vẽ các cung gốc Ø30, R26, R46, R84', detailVi: 'Từ O₁ vẽ lỗ Ø30 và vòng ngoài R26. Từ O₂ vẽ lòng móc R46 và lưng móc R84.', highlightGroup: 'base-arcs' },
+      { step: 3, title: 'Kẻ đường thẳng AB (góc 30°) & tia C–C\'', detailVi: 'Kẻ góc 30° từ O₁ và O₂ xác định tiếp điểm A (trên R46), B (trên R26) rồi nối đoạn cổ AB. Kẻ góc 30° xuống phải xác định C, C\'.', highlightGroup: 'tangent-lines' },
+      { step: 4, title: 'Tìm tâm & tiếp điểm cung R22 (Tiếp xúc ngoài)', detailVi: 'Từ O₁ quay cung bán kính 26 + 22 = 48; từ O₂ quay cung 84 + 22 = 106. Giao nhau là tâm O₃. Nối O₃O₁ và O₃O₂ tìm 2 tiếp điểm!', highlightGroup: 'arc-r22' },
+      { step: 5, title: 'Tìm tâm & tiếp điểm cung R12 (Tiếp xúc trong)', detailVi: 'Quay cung tâm O₂ bán kính 84 − 12 = 72 cắt đường song song cách tia C–C\' một đoạn 12 tại tâm O₄. Hạ vuông góc & nối O₄O₂ để chốt tiếp điểm C, C\'.', highlightGroup: 'arc-r12' },
+      { step: 6, title: 'Tô đậm biên dạng hoàn chỉnh', detailVi: 'Tô liền đậm toàn bộ biên dạng ngoài móc treo, giữ lại các đường tâm và dấu tiếp điểm mảnh.', highlightGroup: 'final' },
+    ],
+  },
+  {
+    id: 'm6-fan',
+    moduleId: 'm6',
+    code: 'M6 · Quạt điện',
+    title: 'Vẽ nối tiếp: Quạt điện để bàn (Ø134, Ø112, Ø62, R25/R28, R11, R15, R12)',
+    subtitle: 'BÀI_TẬP_2-VẼ_NỐI_TIẾP · Trang 1 (tỉ lệ 1:2)',
+    difficulty: 'exam',
+    sourceLabel: 'BÀI_TẬP_2-VẼ_NỐI_TIẾP · Trang 1',
+    descriptionVi:
+      'Làm chủ quy trình 7 bước chính xác dựng lồng quạt, 3 cánh quạt chia đều 120° trên đường tròn Ø62, góc đế 75° và 2 cặp cung nối tiếp R15 & R12.',
+    kind: 'tangency',
+    tangencyType: 'fan',
+    hintsVi: [
+      'Chia đường tròn Ø62 thành 3 phần bằng nhau (120° mỗi cánh) làm tâm cho các cung R25 và R28.',
+      'Đầu cánh R11 tiếp xúc trong với vòng lồng trong Ø112 (R56) → bán kính cung tìm tâm là 56 − 11 = 45.',
+    ],
+    checkpoints: [
+      {
+        id: 'm6-fn-c1',
+        conceptTag: 'Chia vòng tròn 3 cánh',
+        question: 'Góc lệch giữa tâm của hai cánh quạt liên tiếp trên đường tròn chia Ø62 là bao nhiêu độ?',
+        options: ['90°', '120°', '75°'],
+        correctIndex: 1,
+        explanationVi: '360° ÷ 3 = 120° giúp 3 cánh quạt cân xứng hoàn toàn quanh trục Ø16.',
+      },
+    ],
+    steps: [
+      { step: 1, title: 'Dựng trục tâm & các vòng tròn đồng tâm', detailVi: 'Vẽ trục đứng, trục ngang (cách đáy đế 165). Vẽ Ø134 (lồng ngoài), Ø112 (R56 lồng trong), Ø62 (vòng chia tâm cánh) và Ø16 (bầu trục).', highlightGroup: 'rings' },
+      { step: 2, title: 'Chia Ø62 thành 3 phần bằng nhau (120°)', detailVi: 'Dùng compa bán kính 31 vạch 3 tâm cánh cách nhau 120° trên đường tròn Ø62 để làm tâm các cung R25 và R28.', highlightGroup: 'blades-base' },
+      { step: 3, title: 'Tìm tâm & tiếp điểm 3 cung R11 đầu cánh', detailVi: 'Cung R11 tiếp xúc trong với R56 (quỹ tích 56 − 11 = 45) và nối mượt vào cung cánh R25/R28.', highlightGroup: 'blades-r11' },
+      { step: 4, title: 'Dựng cổ quạt 50 & góc nghiêng chân đế 75°', detailVi: 'Vẽ cổ quạt rộng 50, đỉnh đế cao 35 từ đáy. Từ đỉnh đế kẻ hai tia đối xứng góc 75° so với trục đứng.', highlightGroup: 'stand' },
+      { step: 5, title: 'Tìm tâm & tiếp điểm cung nối cổ R15', detailVi: 'Dựng cung R15 tiếp xúc giữa thành cổ đứng (rộng 50) và đường nghiêng 75°.', highlightGroup: 'fillet-r15' },
+      { step: 6, title: 'Bo tròn chân đế R12 & rãnh đáy 78×5', detailVi: 'Tìm tâm cung R12 tiếp xúc trong/ngoài giữa cạnh đế rộng 134 và tia nghiêng 75°. Hoàn thiện rãnh gầm đáy 78×5.', highlightGroup: 'fillet-r12' },
+      { step: 7, title: 'Hoàn thiện & kiểm tra kích thước TCVN', detailVi: 'Tô đậm biên dạng thấy, giữ đường tâm gạch-chấm mảnh và ghi đầy đủ kích thước chuẩn TCVN.', highlightGroup: 'final' },
+    ],
+  },
+];
